@@ -2,10 +2,10 @@
 
 An [Amazon SNS](https://aws.amazon.com/sns/) notification channel for [Laravel Rust](https://laravel.com/rust), the counterpart of [laravel-notification-channels/aws-sns](https://github.com/laravel-notification-channels/aws-sns) for PHP. A notification's SNS message goes to the notifiable's phone number as a text message, to a topic, FIFO topics included, or to a mobile platform endpoint as an APNs or FCM push. The channel publishes with [laravel-aws](https://github.com/riseno/laravel-aws)'s SNS client, so the credentials, region, endpoint and tracing are the application's AWS configuration, and `client::fake()` answers every publish in tests.
 
-Requires Rust 1.99 or newer and `laravel-rust` 0.2.0. The crate isn't on crates.io yet:
+Requires Rust 1.99 or newer and `laravel-rust` 0.2.0:
 
 ```toml
-laravel-sns-channel = { git = "https://github.com/riseno/laravel-sns-channel" }
+laravel-sns-channel = "0.1"
 laravel-aws = "0.1"
 ```
 

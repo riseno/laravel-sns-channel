@@ -24,8 +24,6 @@ jobs:
     needs: version
     uses: ./.github/workflows/ci.yml
 
-  # The crate isn't published to crates.io yet (`publish = false`), so a release is the GitHub
-  # release alone.
   release:
     needs: check
     runs-on: ubuntu-latest
