@@ -1,0 +1,24 @@
+[package]
+name = "laravel-sns-channel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Amazon SNS notification channel for Laravel Rust: text messages, topics and mobile push."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/riseno/laravel-sns-channel"
+keywords = ["laravel", "aws", "sns", "sms", "notifications"]
+categories = ["web-programming", "api-bindings"]
+publish = false
+# Git already leaves it out. This keeps it out when packaging outside git too.
+exclude = [".env"]
+
+[dependencies]
+laravel = { package = "laravel-rust", version = "=0.2.0", default-features = false }
+# The application's SNS client, with its credentials, region, endpoint and HTTP client. SNS is
+# the only SDK crate it builds, with STS, which aws-config always needs.
+laravel-aws = { version = "0.1", features = ["sns"] }
+# The rest are already in laravel-rust's dependency tree.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
