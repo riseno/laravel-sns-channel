@@ -2,12 +2,14 @@
 
 An [Amazon SNS](https://aws.amazon.com/sns/) notification channel for [Laravel Rust](https://laravel.com/rust), the counterpart of [laravel-notification-channels/aws-sns](https://github.com/laravel-notification-channels/aws-sns) for PHP. A notification's SNS message goes to the notifiable's phone number as a text message, to a topic, FIFO topics included, or to a mobile platform endpoint as an APNs or FCM push. The channel publishes with [laravel-aws](https://github.com/riseno/laravel-aws)'s SNS client, so the credentials, region, endpoint and tracing are the application's AWS configuration, and `client::fake()` answers every publish in tests.
 
-Requires Rust 1.99 or newer and `laravel-rust` 0.2.0:
+Requires Rust 1.99 or newer and `laravel-rust` 0.3.0:
 
 ```toml
-laravel-sns-channel = "0.1"
-laravel-aws = "0.1"
+laravel-sns-channel = "0.2"
+laravel-aws = "0.2"
 ```
+
+For `laravel-rust` 0.2, use `laravel-sns-channel = "0.1"` and `laravel-aws = "0.1"`.
 
 The channel itself needs no provider, but the SNS client comes from laravel-aws's, so register that in `src/app.rs`:
 
@@ -248,7 +250,7 @@ A real text message needs an AWS account with SNS in a region that sends SMS, cr
 
 - Binary message attributes. Strings, numbers and string arrays are.
 - `PublishBatch`, which sends up to 10 messages to one topic in one request.
-- Telling the worker that a refusal is final. A queued delivery that SNS refuses, such as with `InvalidParameter`, is tried three times, since laravel-rust 0.2.0 gives package channels no public way to fail a delivery for good.
+- Telling the worker that a refusal is final. A queued delivery that SNS refuses, such as with `InvalidParameter`, is tried three times, since laravel-rust 0.3.0 gives package channels no public way to fail a delivery for good.
 - Checking that an ARN is in the client's region before publishing. SNS refuses it with `InvalidParameter`.
 - Size checks. SNS refuses a message over the topic's maximum size, 256 KiB unless raised, and splits long text messages.
 - Creating topics, subscriptions and platform endpoints. `laravel_aws::sns()` does.

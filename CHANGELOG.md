@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.2.0
+
+- Supports `laravel-rust` 0.3.0, which it now requires, with `laravel-aws` 0.2. For `laravel-rust` 0.2, stay on 0.1.
+- No changes to the crate's API: 0.3.0's breaking changes (the database drivers, CSRF's `403`, fallbacks) don't touch it.
+
+## 0.1.0
+
+- First release: publishes notifications through Amazon SNS as text messages, to topics, FIFO ones included, and as APNs and FCM pushes to platform endpoints.
