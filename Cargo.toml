@@ -7,6 +7,7 @@ description = "Amazon SNS notification channel for Laravel Rust: text messages, 
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/riseno/laravel-sns-channel"
+homepage = "https://packages.atomesh.io/packages/laravel-sns-channel"
 keywords = ["laravel", "aws", "sns", "sms", "notifications"]
 categories = ["web-programming", "api-bindings"]
 # Git already leaves it out. This keeps it out when packaging outside git too.
