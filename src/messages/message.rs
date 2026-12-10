@@ -3,8 +3,8 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::attribute::check_name;
-use crate::target::Target;
+use crate::channels::target::Target;
+use crate::messages::attribute::check_name;
 use crate::{AttributeValue, Error};
 
 const SMS_TYPE: &str = "AWS.SNS.SMS.SMSType";

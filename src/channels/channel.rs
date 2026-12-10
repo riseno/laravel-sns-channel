@@ -1,7 +1,7 @@
 use laravel::notification;
 use laravel_aws::sns::error::{ProvideErrorMetadata, SdkError};
 
-use crate::target::Target;
+use crate::channels::target::Target;
 use crate::{Error, SnsMessage};
 
 /// The Amazon SNS notification channel.

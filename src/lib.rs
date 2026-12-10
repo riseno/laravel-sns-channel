@@ -12,13 +12,11 @@
 //! before anything is sent, and each problem, like SNS's refusal, is an [`Error`]. A queued
 //! notification publishes from the queue, with the framework's retries.
 
-mod attribute;
-mod channel;
+mod channels;
 mod error;
-mod message;
-mod target;
+mod messages;
 
-pub use attribute::AttributeValue;
-pub use channel::Sns;
+pub use channels::channel::Sns;
 pub use error::Error;
-pub use message::SnsMessage;
+pub use messages::attribute::AttributeValue;
+pub use messages::message::SnsMessage;
