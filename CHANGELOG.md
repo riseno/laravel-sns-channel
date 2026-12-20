@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.3.0
+
+- Supports `laravel-rust` 0.4.0 with `laravel-aws` 0.3. laravel-sns-channel 0.2.x stays on `laravel-rust` 0.3 and `laravel-aws` 0.2. No API changes; nothing else was forced.
 - Added the packages.atomesh.io page as the crate's homepage on crates.io.
 
 ## 0.2.1

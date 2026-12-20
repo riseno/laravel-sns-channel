@@ -8,13 +8,13 @@ Laravel Rust's own SMS channel sends through Telnyx. This channel sends notifica
 
 ## Requirements
 
-Rust 1.99 or newer, `laravel-rust` 0.3.0 and `laravel-aws` 0.2. For `laravel-rust` 0.2, use `laravel-sns-channel = "0.1"` and `laravel-aws = "0.1"`.
+Rust 1.99 or newer, `laravel-rust` 0.4.0 and `laravel-aws` 0.3. For `laravel-rust` 0.3, use `laravel-sns-channel = "0.2"` and `laravel-aws = "0.2"`; for 0.2, use `"0.1"` and `"0.1"`.
 
 ## Install
 
 ```toml
-laravel-sns-channel = "0.2"
-laravel-aws = "0.2"
+laravel-sns-channel = "0.3"
+laravel-aws = "0.3"
 ```
 
 ## At a glance
@@ -324,7 +324,7 @@ Not supported yet:
 
 - Binary message attributes. Strings, numbers and string arrays are.
 - `PublishBatch`, which sends up to 10 messages to one topic in one request.
-- Failing a delivery for good. A queued delivery that SNS refuses, such as with `InvalidParameter`, is tried three times, since laravel-rust 0.3.0 gives package channels no public way to fail one.
+- Failing a delivery for good. A queued delivery that SNS refuses, such as with `InvalidParameter`, is tried three times, since laravel-rust 0.4.0 gives package channels no public way to fail one.
 - Checking that an ARN is in the client's region. SNS refuses it with `InvalidParameter`.
 - Size checks. SNS refuses a message over the topic's maximum size, 256 KiB unless raised, and splits long text messages.
 - Creating topics, subscriptions and platform endpoints. `laravel_aws::sns()` does that.
