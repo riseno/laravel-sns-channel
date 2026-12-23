@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.4.0
+
+- Supports `laravel-rust` 0.5.0 with `laravel-aws` 0.4. laravel-sns-channel 0.3.x stays on `laravel-rust` 0.4 and `laravel-aws` 0.3. No API changes; nothing else was forced. The crate makes no database writes, so the retry after a lost connection doesn't touch it.
+
 ## 0.3.0
 
 - Supports `laravel-rust` 0.4.0 with `laravel-aws` 0.3. laravel-sns-channel 0.2.x stays on `laravel-rust` 0.3 and `laravel-aws` 0.2. No API changes; nothing else was forced.
